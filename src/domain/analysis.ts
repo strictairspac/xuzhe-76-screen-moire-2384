@@ -90,7 +90,7 @@ export function evaluate(items: Item[], p: Parameters): Result {
     }
     findings.push({
       id: item.id, title: item.name, detail: `实际版角 ${aAngle.toFixed(1)}° / ${bAngle.toFixed(1)}°，差频 ${difference.toFixed(3)} 周期/mm，条纹沿 ${line.toFixed(1)}° 延伸。`,
-      value: millimeters(period), tone: weak ? 'warn' : 'good',
+      value: millimeters(period), tone: weak ? 'warn' : 'good', pitch: period,
     })
     plot.marks.push({ label: item.name, value: period, limit, group: item.group })
   }

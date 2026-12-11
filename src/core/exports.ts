@@ -1,12 +1,15 @@
-import type { Handoff, Snapshot } from './types'
+import type { Handoff } from './types'
+import { voucherCsv } from './voucher'
 import { meta } from './workspace'
 
-export function exportHandoff(run: Snapshot, handoff?: Handoff) {
-  const text = JSON.stringify({ workspace: meta.title, run, handoff: handoff ?? null }, null, 2)
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
+export function exportHandoff(handoff?: Handoff) {
+  if (!handoff) return
+  // 凭证只含外发版号、条纹间距、编号范围三栏；版对原名、刻号和内部签注留在版房。
+  const text = voucherCsv(handoff.voucher)
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }))
   const anchor = Object.assign(document.createElement('a'), {
     href: url,
-    download: meta.slug + '-' + run.id.slice(0, 8) + '.json',
+    download: meta.slug + '-' + handoff.runId.slice(0, 8) + '.csv',
   })
   document.body.append(anchor)
   anchor.click()
